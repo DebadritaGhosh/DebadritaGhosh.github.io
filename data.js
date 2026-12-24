@@ -2,12 +2,12 @@
 
 window.PORTFOLIO_DATA = {
   typingLines: [
-    "Diagnosing Business Bottlenecks & Automating Workflows With Smart Systems",
+    "Full-Stack FDE: React, React Native, Node.js, Express & MongoDB",
+    "Full-Stack Mobile & Web App Development + Forward Deployed Problem Solving",
     "5+ Years Full-Time Software Engineer at Premier Tech Consultancies",
     "Engineered Enterprise Systems for Cipla, Lupin, Neuland & Unipath",
     "Shipped 40+ Production Apps Across INT, SentientGeeks, BrewApps & BFC",
     "Focused on Completing Tasks Rather Than Watching the Clock",
-    "Comfortable Working Beyond Regular Hours When Deliverables Demand It",
     "Zero Tech Ego: Willing to Learn Whatever is Needed to Get the Job Done"
   ],
 
@@ -343,3 +343,4 @@ window.PORTFOLIO_DATA = {
     ]
   }
 };
+
