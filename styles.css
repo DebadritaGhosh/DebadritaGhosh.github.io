@@ -224,13 +224,13 @@ body {
 
 /* Hero Section */
 .hero {
-  padding-top: 8.5rem;
-  padding-bottom: 4rem;
+  padding-top: 7.25rem;
+  padding-bottom: 3rem;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
+  grid-template-columns: 1.15fr 0.95fr;
   gap: 2.5rem;
   align-items: center;
 }
@@ -239,15 +239,15 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.45rem 1rem;
+  padding: 0.42rem 0.95rem;
   border-radius: 999px;
   background: rgba(29, 78, 216, 0.18);
   border: 1px solid rgba(0, 240, 255, 0.3);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--cyan);
   letter-spacing: 0.06em;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .pulse-ring {
@@ -266,11 +266,20 @@ body {
 }
 
 .hero-title {
-  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  font-size: clamp(2.4rem, 4.2vw, 3.75rem);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.2rem;
+}
+
+.hero-subtitle-line {
+  display: block;
+  font-size: clamp(1.45rem, 2.4vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.22;
+  margin-top: 0.4rem;
+  color: var(--text-secondary);
 }
 
 .gradient-text {
@@ -282,26 +291,29 @@ body {
 
 .typing-shell {
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   color: var(--cyan);
-  background: rgba(6, 15, 43, 0.85);
+  background: rgba(6, 15, 43, 0.88);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 0.85rem 1.1rem;
-  margin-bottom: 1.4rem;
-  min-height: 3.4rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  height: 4.1rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  overflow: hidden;
 }
 
 .prompt-chevron {
   color: var(--sky);
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .cursor-blink {
   animation: blink 1s step-end infinite;
+  flex-shrink: 0;
 }
 
 @keyframes blink {
@@ -310,16 +322,16 @@ body {
 
 .hero-quote {
   color: var(--text-secondary);
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   border-left: 3px solid var(--cyan);
   padding-left: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.65rem;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .btn {
@@ -394,8 +406,116 @@ body {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
-.principles-card {
-  padding: 1.85rem;
+/* FDE Command HUD Card */
+.hud-card {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.hud-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(6, 15, 43, 0.92);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hud-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.hud-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.35);
+}
+
+.hud-dots span:first-child { background: #ef4444; }
+.hud-dots span:nth-child(2) { background: #f59e0b; }
+.hud-dots span:nth-child(3) { background: #22c55e; }
+
+.hud-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hud-live {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+.hud-body {
+  padding: 1.5rem;
+}
+
+.hud-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+.hud-avatar-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(from 0deg, var(--cyan), var(--cobalt), var(--sky), var(--cyan));
+  flex-shrink: 0;
+  animation: spinSlow 8s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.hud-avatar-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--bg-obsidian);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--cyan);
+  animation: spinSlowReverse 8s linear infinite;
+}
+
+@keyframes spinSlowReverse {
+  to { transform: rotate(-360deg); }
+}
+
+.hud-id-name {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--text-primary);
+}
+
+.hud-id-sub {
+  font-size: 0.8rem;
+  color: var(--sky);
 }
 
 .card-header-tag {
@@ -1091,3 +1211,4 @@ body {
   .telemetry-grid { grid-template-columns: 1fr; }
   .telemetry-wide { grid-column: span 1; }
 }
+
