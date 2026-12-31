@@ -1,4 +1,55 @@
 (() => {
+  // 0. 1.2s AI Boot Sequence (Once per Visit)
+  const bootCurtain = document.getElementById("boot-curtain");
+  const bootBar = document.getElementById("boot-bar-fill");
+  const bootPct = document.getElementById("boot-pct");
+  const bootSkip = document.getElementById("boot-skip-btn");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (bootCurtain && !sessionStorage.getItem("dg_booted")) {
+    if (reducedMotion) {
+      sessionStorage.setItem("dg_booted", "1");
+      bootCurtain.classList.add("done");
+    } else {
+      let finished = false;
+      const finishBoot = () => {
+        if (finished) return;
+        finished = true;
+        sessionStorage.setItem("dg_booted", "1");
+        if (bootBar) bootBar.style.width = "100%";
+        if (bootPct) bootPct.textContent = "100%";
+        bootCurtain.classList.add("splitting");
+        setTimeout(() => bootCurtain.classList.add("done"), 640);
+      };
+
+      const start = performance.now();
+      const duration = 900;
+      const step = (now) => {
+        if (finished) return;
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 2);
+        const pct = Math.round(eased * 100);
+        if (bootBar) bootBar.style.width = `${pct}%`;
+        if (bootPct) bootPct.textContent = `${pct}%`;
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          setTimeout(finishBoot, 140);
+        }
+      };
+      requestAnimationFrame(step);
+
+      if (bootSkip) bootSkip.addEventListener("click", finishBoot);
+      window.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.key === "Escape") finishBoot();
+        },
+        { once: true }
+      );
+    }
+  }
+
   const data = window.PORTFOLIO_DATA;
   if (!data) return;
 
@@ -656,6 +707,253 @@
         });
       });
     }
+  }
+
+  // 16. Engineering Command Palette (Cmd+K / Ctrl+K)
+  const cmdTrigger = document.getElementById("cmd-trigger");
+  const cmdBackdrop = document.getElementById("cmd-backdrop");
+  const cmdInput = document.getElementById("cmd-input");
+  const cmdResults = document.getElementById("cmd-results");
+
+  if (cmdBackdrop && cmdInput && cmdResults) {
+    const jumpTo = (hash, tab) => {
+      if (tab) {
+        const targetTab = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+        if (targetTab) targetTab.click();
+      }
+      const el = document.querySelector(hash);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    };
+
+    const commands = [
+      {
+        badge: "AI",
+        title: "Ask DEBADRITA_AI Concierge",
+        sub: "Neural Assistant",
+        keywords: "ai chat assistant neural ask",
+        run: () => {
+          if (aiFab) aiFab.click();
+        }
+      },
+      {
+        badge: "COPY",
+        title: "Copy Email (debadrita.ghosh2010@gmail.com)",
+        sub: "Clipboard",
+        keywords: "email copy contact mail hire",
+        run: () => {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText("debadrita.ghosh2010@gmail.com").catch(() => {});
+          }
+          if (cmdTrigger) {
+            const orig = cmdTrigger.innerHTML;
+            cmdTrigger.innerHTML = `<span style="color: var(--burnt-red)">EMAIL COPIED &#10003;</span>`;
+            setTimeout(() => (cmdTrigger.innerHTML = orig), 1800);
+          }
+        }
+      },
+      {
+        badge: "NAV",
+        title: "00 // Hero & Overview",
+        sub: "#hero",
+        keywords: "hero top overview home",
+        run: () => jumpTo("#hero")
+      },
+      {
+        badge: "NAV",
+        title: "01 // Full-Stack FDE Methodology",
+        sub: "#methodology",
+        keywords: "methodology roi audit workflow",
+        run: () => jumpTo("#methodology")
+      },
+      {
+        badge: "NAV",
+        title: "02 // Career & Consultancies (INT, SentientGeeks, BrewApps, BFC)",
+        sub: "#career",
+        keywords: "career consultancies int sentientgeeks brewapps bfc",
+        run: () => jumpTo("#career")
+      },
+      {
+        badge: "NAV",
+        title: "03 // Shipped Ecosystems (40+ Apps)",
+        sub: "#projects",
+        keywords: "projects shipped apps portfolio",
+        run: () => jumpTo("#projects", "all")
+      },
+      {
+        badge: "TAB",
+        title: "Filter: Pharma & Healthcare (6)",
+        sub: "Group 01",
+        keywords: "pharma healthcare cipla lupin neuland unipath",
+        run: () => jumpTo("#projects", "pharma")
+      },
+      {
+        badge: "TAB",
+        title: "Filter: Startups & AI (6)",
+        sub: "Group 02",
+        keywords: "startups ai uprana tapapp gobyhomes letsconnect go2work",
+        run: () => jumpTo("#projects", "startups")
+      },
+      {
+        badge: "TAB",
+        title: "Filter: Hospitality Ecosystem (32)",
+        sub: "Group 03",
+        keywords: "hospitality restaurant food",
+        run: () => jumpTo("#projects", "hospitality")
+      },
+      {
+        badge: "NAV",
+        title: "04 // Core Tech Stack & Tools",
+        sub: "#stack",
+        keywords: "tech stack react native node express mongodb",
+        run: () => jumpTo("#stack")
+      },
+      {
+        badge: "NAV",
+        title: "05 // Let's Talk / Contact",
+        sub: "#contact",
+        keywords: "contact hire talk",
+        run: () => jumpTo("#contact")
+      },
+      {
+        badge: "EXT",
+        title: "Open LinkedIn Profile",
+        sub: "External",
+        keywords: "linkedin profile",
+        run: () => window.open("https://www.linkedin.com/in/developedbydeb/", "_blank", "noopener,noreferrer")
+      },
+      {
+        badge: "EXT",
+        title: "Open GitHub Repositories",
+        sub: "External",
+        keywords: "github repos code",
+        run: () => window.open("https://github.com/DebadritaGhosh?tab=repositories", "_blank", "noopener,noreferrer")
+      }
+    ];
+
+    // Index all 40+ apps from PORTFOLIO_DATA
+    [...data.pharmaProjects, ...data.startupProjects].forEach((p) => {
+      const primaryLink = p.links && p.links[0] ? p.links[0].url : "#projects";
+      commands.push({
+        badge: "APP",
+        title: `${p.product || p.client} — ${p.subtitle}`,
+        sub: p.firm,
+        keywords: `${p.client} ${p.product || ""} ${p.subtitle} ${p.tags.join(" ")}`,
+        run: () => window.open(primaryLink, "_blank", "noopener,noreferrer")
+      });
+    });
+
+    data.flagshipRestaurants.forEach((r) => {
+      commands.push({
+        badge: "APP",
+        title: `${r.name} (${r.cuisine})`,
+        sub: "Flagship iOS & Android",
+        keywords: `${r.name} ${r.cuisine} restaurant`,
+        run: () => window.open(r.android, "_blank", "noopener,noreferrer")
+      });
+    });
+
+    data.directoryRestaurants.forEach((r) => {
+      commands.push({
+        badge: r.type === "play" ? "PLAY" : "iOS",
+        title: r.name,
+        sub: r.store,
+        keywords: `${r.name} ${r.store} restaurant`,
+        run: () => window.open(r.url, "_blank", "noopener,noreferrer")
+      });
+    });
+
+    let activeIdx = 0;
+    let filteredCmds = commands;
+
+    const renderCmds = (q = "") => {
+      const query = q.trim().toLowerCase();
+      filteredCmds = query
+        ? commands.filter(
+            (c) =>
+              c.title.toLowerCase().includes(query) ||
+              c.sub.toLowerCase().includes(query) ||
+              c.keywords.toLowerCase().includes(query)
+          )
+        : commands.slice(0, 12);
+
+      activeIdx = 0;
+      cmdResults.innerHTML = filteredCmds.length
+        ? filteredCmds
+            .slice(0, 18)
+            .map(
+              (c, i) => `
+              <button type="button" class="cmd-item ${i === 0 ? "selected" : ""}" data-idx="${i}" role="option">
+                <span class="cmd-item-left">
+                  <span class="cmd-badge">${c.badge}</span>
+                  <span class="cmd-title">${c.title}</span>
+                </span>
+                <span class="cmd-sub">${c.sub}</span>
+              </button>`
+            )
+            .join("")
+        : `<div class="cmd-empty">No matching commands or apps for "${q}"</div>`;
+
+      cmdResults.querySelectorAll(".cmd-item").forEach((el) => {
+        el.addEventListener("click", () => {
+          const item = filteredCmds[Number(el.dataset.idx)];
+          closeCmd();
+          if (item) item.run();
+        });
+      });
+    };
+
+    const openCmd = () => {
+      cmdBackdrop.classList.add("open");
+      cmdBackdrop.setAttribute("aria-hidden", "false");
+      cmdInput.value = "";
+      renderCmds("");
+      setTimeout(() => cmdInput.focus(), 40);
+    };
+
+    const closeCmd = () => {
+      cmdBackdrop.classList.remove("open");
+      cmdBackdrop.setAttribute("aria-hidden", "true");
+    };
+
+    if (cmdTrigger) cmdTrigger.addEventListener("click", openCmd);
+    cmdBackdrop.addEventListener("click", (e) => {
+      if (e.target === cmdBackdrop) closeCmd();
+    });
+    cmdInput.addEventListener("input", (e) => renderCmds(e.target.value));
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (cmdBackdrop.classList.contains("open")) closeCmd();
+        else openCmd();
+        return;
+      }
+
+      if (!cmdBackdrop.classList.contains("open")) return;
+
+      const items = cmdResults.querySelectorAll(".cmd-item");
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeCmd();
+      } else if (e.key === "ArrowDown" && items.length) {
+        e.preventDefault();
+        items[activeIdx]?.classList.remove("selected");
+        activeIdx = (activeIdx + 1) % items.length;
+        items[activeIdx].classList.add("selected");
+        items[activeIdx].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "ArrowUp" && items.length) {
+        e.preventDefault();
+        items[activeIdx]?.classList.remove("selected");
+        activeIdx = (activeIdx - 1 + items.length) % items.length;
+        items[activeIdx].classList.add("selected");
+        items[activeIdx].scrollIntoView({ block: "nearest" });
+      } else if (e.key === "Enter" && items.length) {
+        e.preventDefault();
+        const item = filteredCmds[activeIdx];
+        closeCmd();
+        if (item) item.run();
+      }
+    });
   }
 })();
 
