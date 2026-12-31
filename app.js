@@ -135,15 +135,26 @@
     const el = document.getElementById(containerId);
     if (!el) return;
     el.innerHTML = items
-      .map(
-        (item, idx) => `
-        <article class="spotlight-card project-card tilt-card reveal" style="transition-delay: ${(idx % 3) * 70}ms">
+      .map((item, idx) => {
+        const isFeatured = idx === 0;
+        return `
+        <article class="spotlight-card project-card tilt-card reveal ${isFeatured ? "featured" : ""}" style="transition-delay: ${(idx % 3) * 70}ms">
           <div>
-            <div class="project-client">${item.client} &bull; ${item.subtitle}</div>
+            <div class="project-top-row">
+              <div class="project-client">${item.client} &bull; ${item.subtitle}</div>
+              ${item.impact ? `<span class="impact-pill">${isFeatured ? "★ " : ""}${item.impact}</span>` : ""}
+            </div>
             <h4 class="project-title">${item.product || item.client}</h4>
             <div class="project-firm">Engineered at ${item.firm}</div>
           </div>
-          <p class="project-desc">${item.desc}</p>
+          <div class="project-story">
+            <p class="project-desc">${item.desc}</p>
+            ${
+              isFeatured && item.bottleneck
+                ? `<div class="project-outcome"><strong>SOLVED:</strong> ${item.bottleneck}</div>`
+                : ""
+            }
+          </div>
           <div>
             <div class="tag-row" style="margin-bottom: 0.9rem;">
               ${item.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
@@ -158,15 +169,64 @@
                 </a>`
                 )
                 .join("")}
+              <button type="button" class="inspect-btn" data-group="${containerId}" data-idx="${idx}">
+                Inspect Blueprint &rarr;
+              </button>
             </div>
           </div>
-        </article>`
-      )
+        </article>`;
+      })
       .join("");
   };
 
   renderProjectCards(data.pharmaProjects, "pharma-grid");
   renderProjectCards(data.startupProjects, "startups-grid");
+
+  // Blueprint Modal Logic
+  const caseBackdrop = document.getElementById("case-backdrop");
+  const caseClose = document.getElementById("case-close");
+  const openBlueprint = (item) => {
+    if (!caseBackdrop || !item) return;
+    document.getElementById("case-eyebrow").textContent = `${item.client} // ${item.impact || "SYSTEM BLUEPRINT"}`;
+    document.getElementById("case-title").textContent = item.product || item.client;
+    document.getElementById("case-meta").innerHTML = `<span>Engineered at <strong>${item.firm}</strong></span><span>${item.subtitle}</span>`;
+    document.getElementById("case-bottleneck").textContent = item.bottleneck || item.desc;
+    document.getElementById("case-architecture").textContent = item.architecture || item.desc;
+    document.getElementById("case-tags").innerHTML = item.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+    document.getElementById("case-links").innerHTML = item.links
+      .map(
+        (l) =>
+          `<a class="store-btn" href="${l.url}" target="_blank" rel="noopener noreferrer"><span>${iconForType(l.type)}</span><span>${l.label}</span></a>`
+      )
+      .join("");
+    caseBackdrop.classList.add("open");
+    caseBackdrop.setAttribute("aria-hidden", "false");
+  };
+
+  const closeBlueprint = () => {
+    if (!caseBackdrop) return;
+    caseBackdrop.classList.remove("open");
+    caseBackdrop.setAttribute("aria-hidden", "true");
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".inspect-btn");
+    if (!btn) return;
+    const list = btn.dataset.group === "pharma-grid" ? data.pharmaProjects : data.startupProjects;
+    openBlueprint(list[Number(btn.dataset.idx)]);
+  });
+
+  if (caseClose) caseClose.addEventListener("click", closeBlueprint);
+  if (caseBackdrop) {
+    caseBackdrop.addEventListener("click", (e) => {
+      if (e.target === caseBackdrop) closeBlueprint();
+    });
+  }
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && caseBackdrop && caseBackdrop.classList.contains("open")) {
+      closeBlueprint();
+    }
+  });
 
   // 6. Render Flagship Restaurants
   const flagshipGrid = document.getElementById("flagship-grid");
@@ -190,12 +250,16 @@
 
   // 7. Render Restaurant Directory with Search
   const directoryGrid = document.getElementById("directory-grid");
+  const directoryCount = document.getElementById("directory-count");
   const renderDirectory = (query = "") => {
     if (!directoryGrid) return;
     const q = query.trim().toLowerCase();
     const filtered = data.directoryRestaurants.filter(
       (r) => r.name.toLowerCase().includes(q) || r.store.toLowerCase().includes(q)
     );
+    if (directoryCount) {
+      directoryCount.textContent = `(${filtered.length}/${data.directoryRestaurants.length} Live)`;
+    }
     directoryGrid.innerHTML = filtered.length
       ? filtered
           .map(

@@ -121,7 +121,10 @@ window.PORTFOLIO_DATA = {
       subtitle: "Global Pharmaceutical Leader",
       firm: "Indus Net Technologies",
       product: "CiplaVerse (MiCipla)",
+      impact: "ENTERPRISE MOBILITY • iOS & ANDROID",
       desc: "Workforce logistics & enterprise mobility platform engineered for India's leading pharmaceutical conglomerate.",
+      bottleneck: "Field & workforce operations across a massive pharma distribution network needed unified mobile workflows without fragmented regional tools.",
+      architecture: "Architected cross-platform mobile modules with strict API contracts, role-based enterprise access, and resilient offline-aware sync across Android & iOS.",
       tags: ["Enterprise Mobility", "Logistics", "Android", "iOS"],
       links: [
         { label: "Google Play", type: "play", url: "https://play.google.com/store/apps/details?id=com.micipla&pcampaignid=web_share" },
@@ -133,7 +136,10 @@ window.PORTFOLIO_DATA = {
       subtitle: "Multinational Pharma & Diagnostics",
       firm: "Indus Net Technologies",
       product: "LupiGo",
+      impact: "PATIENT ECOSYSTEM • DUAL STORE",
       desc: "Patient diagnostic booking & lab report tracking mobile ecosystem across Android and iOS.",
+      bottleneck: "Patients struggled with fragmented lab booking, slot confirmation, and delayed digital report access.",
+      architecture: "Built an end-to-end React Native patient booking flow with real-time slot availability, automated status notifications, and instant PDF lab report retrieval.",
       tags: ["Healthcare", "React Native", "Patient App"],
       links: [
         { label: "Play Store", type: "play", url: "https://play.google.com/store/apps/details?id=com.lupin.lupigo&hl=en" },
@@ -145,7 +151,10 @@ window.PORTFOLIO_DATA = {
       subtitle: "Multinational Pharma & Diagnostics",
       firm: "Indus Net Technologies",
       product: "LupiHC (Phlebo Grid)",
+      impact: "SLA FIELD ROUTING • LIVE OPS",
       desc: "Field logistics, specimen tracking & SLA routing app for diagnostic phlebotomists.",
+      bottleneck: "Home sample collections suffered from manual dispatch coordination and missed SLA windows.",
+      architecture: "Engineered a field-ops grid app for phlebotomists with real-time pickup queues, chain-of-custody specimen tracking, and SLA countdown alerts.",
       tags: ["Field Ops", "SLA Routing", "Mobile"],
       links: [
         { label: "Play Store", type: "play", url: "https://play.google.com/store/apps/details?id=com.lupin.phlebo&hl=en" },
@@ -157,7 +166,10 @@ window.PORTFOLIO_DATA = {
       subtitle: "Multinational Pharma & Diagnostics",
       firm: "Indus Net Technologies",
       product: "Diagnostics Web Portal",
+      impact: "NATIONAL WEB PORTAL",
       desc: "Enterprise laboratory management and patient diagnostics web portal.",
+      bottleneck: "High-volume diagnostic centers needed a fast, unified web interface bridging patient bookings and lab operations.",
+      architecture: "Delivered modular React web architecture with strict API validation, responsive test-catalog discovery, and seamless backend integration.",
       tags: ["Web Portal", "Enterprise", "Diagnostics"],
       links: [
         { label: "Web Portal", type: "web", url: "https://www.lupindiagnostics.com/" }
@@ -168,7 +180,10 @@ window.PORTFOLIO_DATA = {
       subtitle: "Active Pharmaceutical Ingredients",
       firm: "Indus Net Technologies",
       product: "Global Chemistry Web Architecture",
+      impact: "GLOBAL ENTERPRISE WEB",
       desc: "API manufacturing & life sciences corporate web portal built for global enterprise scale.",
+      bottleneck: "Global pharma partners required high-trust, fast-loading technical discovery across complex API manufacturing capabilities.",
+      architecture: "Built a clean, performance-optimized enterprise web architecture aligned with global compliance and life-sciences brand standards.",
       tags: ["Life Sciences", "Global Web", "Architecture"],
       links: [
         { label: "Global Web", type: "web", url: "https://www.neulandlabs.com/en" }
@@ -179,7 +194,10 @@ window.PORTFOLIO_DATA = {
       subtitle: "Diagnostics & Pathology Network",
       firm: "Indus Net Technologies",
       product: "Blood Test & Diagnostic Ecosystem",
+      impact: "WEB + ANDROID + iOS",
       desc: "Home specimen pickup, scheduling & diagnostic report delivery across Android, iOS, and Web.",
+      bottleneck: "Coordinating home blood-test scheduling and report delivery across multiple platforms created operational friction.",
+      architecture: "Shipped a unified cross-platform ecosystem (Android, iOS, Web) streamlining test booking, home collection dispatch, and digital report access.",
       tags: ["Pathology", "Cross-Platform", "Web"],
       links: [
         { label: "Play Store", type: "play", url: "https://play.google.com/store/apps/details?id=com.unipath&pcampaignid=web_share" },
@@ -194,7 +212,10 @@ window.PORTFOLIO_DATA = {
       client: "Uprana",
       subtitle: "AI Wellness Ecosystem",
       firm: "Indus Net Technologies (On-Site)",
+      impact: "ON-SITE GEMINI AI PLATFORM",
       desc: "Embedded on-site with leadership. Integrated Google Gemini API for personalized health trajectories; React, Strapi, PostgreSQL & AWS.",
+      bottleneck: "Generic wellness apps fail because AI outputs are ungrounded and disconnected from real user health context.",
+      architecture: "Worked on-site as Forward Deployed Engineer integrating Google Gemini with strict prompt grounding, Strapi CMS, PostgreSQL, and AWS deployment.",
       tags: ["Google Gemini", "React", "PostgreSQL", "AWS"],
       links: [
         { label: "Official Web", type: "web", url: "https://uprana.org/" }
@@ -204,7 +225,10 @@ window.PORTFOLIO_DATA = {
       client: "TapApp",
       subtitle: "Field Operations (UK)",
       firm: "SentientGeeks",
+      impact: "10,000+ PLAY INSTALLS",
       desc: "Replaced paper checklists and audits with real-time digital sync. Crossed 10,000+ active installs on Google Play.",
+      bottleneck: "UK field teams were losing hours to manual paper audits, delayed compliance reporting, and zero offline reliability.",
+      architecture: "Built an offline-first React Native audit & checklist engine with background delta sync, media capture, and instant cloud reporting.",
       tags: ["10k+ Installs", "Offline-First", "Field Audits"],
       links: [
         { label: "10k+ Installs", type: "play", url: "https://play.google.com/store/apps/details?id=com.tapappcloud&pcampaignid=web_share" },
@@ -216,7 +240,10 @@ window.PORTFOLIO_DATA = {
       client: "LetsConnect",
       subtitle: "NFC Hardware & Networking",
       firm: "BrewApps LLC",
+      impact: "NFC HARDWARE + OCR",
       desc: "Tap-to-connect hardware NFC integration, OCR paper business card scanning, persona switching, and CSV/PDF export.",
+      bottleneck: "Professionals needed instant physical-to-digital contact exchange without manual typing or app friction.",
+      architecture: "Integrated native NFC tag read/write hardware APIs, camera OCR card parsing, multi-persona profiles, and one-tap CSV/PDF export.",
       tags: ["NFC Hardware", "Camera OCR", "React Native"],
       links: [
         { label: "Play Store", type: "play", url: "https://play.google.com/store/apps/details?id=com.letsconnect.card&pcampaignid=web_share" }
@@ -226,7 +253,10 @@ window.PORTFOLIO_DATA = {
       client: "go2work",
       subtitle: "Shift Staffing Marketplace",
       firm: "BrewApps LLC",
+      impact: "SUBSCRIPTIONS + LIVE SHIFTS",
       desc: "Cross-platform mobile and web application with automated shift scheduling, user roles, real-time push alerts, and in-app subscriptions.",
+      bottleneck: "Shift-based employers and workers faced slow manual matching and missed shift confirmations.",
+      architecture: "Engineered role-based shift marketplaces with FCM real-time push alerts, Zoom SDK interview support, and RevenueCat subscription billing.",
       tags: ["Marketplace", "RevenueCat", "FCM Push"],
       links: [
         { label: "Play Store", type: "play", url: "https://play.google.com/store/apps/details?id=com.go2work.app&pcampaignid=web_share" },
@@ -238,7 +268,10 @@ window.PORTFOLIO_DATA = {
       client: "GobyHomes",
       subtitle: "Real Estate Workspace",
       firm: "SentientGeeks",
+      impact: "REAL-TIME COLLABORATION",
       desc: "Live collaboration ecosystem for real estate buyers, sellers, and agents with document markup and automated notification channels.",
+      bottleneck: "Real estate deals stalled over scattered email threads, unversioned PDFs, and delayed buyer-agent updates.",
+      architecture: "Built a live shared workspace across Android, iOS, and Web featuring real-time document markup and automated milestone notifications.",
       tags: ["Real-Time", "Collaboration", "Cross-Platform"],
       links: [
         { label: "Play Store", type: "play", url: "https://play.google.com/store/apps/details?id=com.gobyhomes.app&pcampaignid=web_share" },
@@ -250,7 +283,10 @@ window.PORTFOLIO_DATA = {
       client: "Teammates",
       subtitle: "Athletic League Telemetry",
       firm: "BrewApps LLC",
+      impact: "LIVE LEAGUE TELEMETRY",
       desc: "Sports tracking platform with live league standings, athlete schedules, and match telemetry.",
+      bottleneck: "Leagues and athletes lacked a fast, mobile-ready hub for live standings and match telemetry.",
+      architecture: "Delivered responsive league telemetry views, real-time fixture schedules, and dynamic standings tables.",
       tags: ["Sports Tech", "Live Telemetry", "Web"],
       links: [
         { label: "Web Platform", type: "web", url: "https://www.teammates.net/track/m.home.php?league_id=1&sport_id=4" }

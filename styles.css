@@ -2410,6 +2410,364 @@ body {
   margin-right: 0.25rem;
 }
 
+/* Asymmetric Bento Project Cards, Impact Badges & Blueprint Modal */
+.project-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.impact-pill {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--burnt-red);
+  background: var(--burnt-red-tint);
+  border: 1px solid var(--burnt-red-border);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.project-story {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.project-outcome {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(248, 247, 244, 0.07);
+  border-left: 3px solid var(--burnt-red);
+  color: rgba(248, 247, 244, 0.85);
+}
+
+.project-outcome strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--burnt-red);
+  letter-spacing: 0.06em;
+  margin-right: 0.35rem;
+}
+
+.project-card.featured {
+  grid-column: span 2;
+  background: var(--black);
+  color: var(--porcelain);
+  border-color: rgba(200, 75, 49, 0.4);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card.featured .project-title {
+  font-size: 1.48rem;
+  color: var(--porcelain);
+}
+
+.project-card.featured .project-firm {
+  color: rgba(248, 247, 244, 0.6);
+}
+
+.project-card.featured .project-desc {
+  color: rgba(248, 247, 244, 0.86);
+  font-size: 0.96rem;
+}
+
+.project-card.featured .impact-pill {
+  background: var(--burnt-red);
+  color: var(--porcelain);
+  border-color: var(--burnt-red);
+}
+
+.project-card.featured .tag {
+  background: var(--black-elevated);
+  color: rgba(248, 247, 244, 0.88);
+  border-color: rgba(248, 247, 244, 0.14);
+}
+
+.project-card.featured .store-links {
+  border-top-color: rgba(248, 247, 244, 0.12);
+}
+
+.project-card.featured .store-btn {
+  background: var(--black-elevated);
+  color: var(--porcelain);
+  border-color: rgba(248, 247, 244, 0.2);
+}
+
+.project-card.featured .store-btn:hover {
+  background: var(--burnt-red);
+  border-color: var(--burnt-red);
+}
+
+.inspect-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--burnt-red);
+  background: none;
+  border: 1px solid var(--burnt-red-border);
+  padding: 0.42rem 0.82rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.inspect-btn:hover {
+  background: var(--burnt-red);
+  color: var(--porcelain);
+  transform: translateY(-2px);
+}
+
+.project-card.featured .inspect-btn {
+  background: rgba(200, 75, 49, 0.16);
+  color: var(--porcelain);
+  border-color: var(--burnt-red);
+}
+
+.project-card.featured .inspect-btn:hover {
+  background: var(--burnt-red);
+}
+
+/* Hospitality Summary Banner */
+.hospitality-banner {
+  display: grid;
+  grid-template-columns: repeat(3, auto) 1fr;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.35rem 1.65rem;
+  margin-bottom: 1.75rem;
+  background: var(--black);
+  color: var(--porcelain);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(200, 75, 49, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.hosp-stat {
+  display: flex;
+  flex-direction: column;
+  padding-right: 1.5rem;
+  border-right: 1px solid rgba(248, 247, 244, 0.14);
+}
+
+.hosp-stat strong {
+  font-family: var(--font-editorial);
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--burnt-red);
+}
+
+.hosp-stat span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(248, 247, 244, 0.65);
+  letter-spacing: 0.05em;
+  margin-top: 0.25rem;
+}
+
+.hosp-note {
+  font-size: 0.88rem;
+  color: rgba(248, 247, 244, 0.82);
+  line-height: 1.5;
+}
+
+.dir-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--burnt-red);
+  margin-left: 0.35rem;
+}
+
+/* Case Study / Architecture Blueprint Modal */
+.case-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1550;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(32, 32, 32, 0.62);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.case-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.case-modal {
+  width: min(640px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--black);
+  color: var(--porcelain);
+  border: 1px solid rgba(200, 75, 49, 0.5);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.52);
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-backdrop.open .case-modal {
+  transform: translateY(0) scale(1);
+}
+
+.case-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+  background: var(--black-deep);
+  border-bottom: 1px solid rgba(248, 247, 244, 0.1);
+}
+
+.case-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--burnt-red);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+.case-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--porcelain);
+}
+
+.case-close {
+  background: none;
+  border: none;
+  color: rgba(248, 247, 244, 0.7);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.case-close:hover {
+  color: var(--burnt-red);
+}
+
+.case-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.case-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: rgba(248, 247, 244, 0.68);
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(248, 247, 244, 0.1);
+}
+
+.case-block {
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: var(--black-elevated);
+  border: 1px solid rgba(248, 247, 244, 0.08);
+}
+
+.case-block-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--burnt-red);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.4rem;
+}
+
+.case-block p {
+  font-size: 0.92rem;
+  color: rgba(248, 247, 244, 0.88);
+  line-height: 1.6;
+}
+
+.case-tags .tag {
+  background: var(--black-elevated);
+  color: var(--porcelain);
+  border-color: rgba(248, 247, 244, 0.14);
+}
+
+.case-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 1rem 1.5rem 1.35rem;
+  border-top: 1px solid rgba(248, 247, 244, 0.1);
+}
+
+.case-foot .store-btn {
+  background: var(--black-elevated);
+  color: var(--porcelain);
+  border-color: rgba(248, 247, 244, 0.2);
+}
+
+.case-foot .store-btn:hover {
+  background: var(--burnt-red);
+  border-color: var(--burnt-red);
+}
+
+@media (max-width: 1024px) {
+  .project-card.featured { grid-column: span 2; }
+  .hospitality-banner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hosp-note {
+    grid-column: span 3;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(248, 247, 244, 0.12);
+  }
+}
+
+@media (max-width: 768px) {
+  .project-card.featured { grid-column: span 1; }
+  .inspect-btn { margin-left: 0; }
+  .hospitality-banner {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.2rem;
+  }
+  .hosp-stat {
+    padding-right: 0;
+    padding-bottom: 0.75rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(248, 247, 244, 0.12);
+  }
+  .hosp-note {
+    grid-column: span 1;
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
 /* Respect Reduced Motion Preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

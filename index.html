@@ -230,11 +230,18 @@
             The 15+ Restaurant Brand Ecosystem (30+ Store Deployments)
           </h3>
 
+          <div class="hospitality-banner reveal">
+            <div class="hosp-stat"><strong>15+</strong><span>Restaurant Brands</span></div>
+            <div class="hosp-stat"><strong>30+</strong><span>Store Launches</span></div>
+            <div class="hosp-stat"><strong>1</strong><span>Unified React Native Core</span></div>
+            <p class="hosp-note">Engineered a reusable white-label mobile architecture &amp; design system at SentientGeeks, enabling rapid multi-brand iOS &amp; Android launches with zero code duplication.</p>
+          </div>
+
           <h4 class="sub-heading reveal">Flagship Cross-Platform Deployments (Android &amp; iOS Unified)</h4>
           <div class="flagship-grid" id="flagship-grid"></div>
 
           <div class="directory-header reveal">
-            <h4 class="sub-heading">Full Production Restaurant Directory (25+ Store Launches)</h4>
+            <h4 class="sub-heading">Full Production Restaurant Directory <span class="dir-count" id="directory-count"></span></h4>
             <div class="search-box">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <input type="search" id="restaurant-search" placeholder="Search 25+ restaurant apps..." aria-label="Search restaurant apps" />
@@ -292,6 +299,32 @@
       <p>Engineered by <a href="https://www.linkedin.com/in/developedbydeb/" target="_blank" rel="noopener noreferrer">Debadrita Ghosh</a> &bull; Full-Stack FDE (React, React Native, Node.js, Express, MongoDB)</p>
     </div>
   </footer>
+
+  <!-- System Architecture Blueprint Modal -->
+  <div class="case-backdrop" id="case-backdrop" aria-hidden="true">
+    <div class="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-title">
+      <div class="case-head">
+        <div>
+          <span class="case-eyebrow" id="case-eyebrow">SYSTEM BLUEPRINT</span>
+          <h3 class="case-title" id="case-title">Project</h3>
+        </div>
+        <button type="button" class="case-close" id="case-close" aria-label="Close Blueprint">&times;</button>
+      </div>
+      <div class="case-body">
+        <div class="case-meta-row" id="case-meta"></div>
+        <div class="case-block">
+          <span class="case-block-label">01 // THE BOTTLENECK</span>
+          <p id="case-bottleneck"></p>
+        </div>
+        <div class="case-block">
+          <span class="case-block-label">02 // ENGINEERED ARCHITECTURE</span>
+          <p id="case-architecture"></p>
+        </div>
+        <div class="case-tags tag-row" id="case-tags"></div>
+      </div>
+      <div class="case-foot" id="case-links"></div>
+    </div>
+  </div>
 
   <!-- Command Palette (Cmd+K / Ctrl+K) -->
   <div class="cmd-backdrop" id="cmd-backdrop" aria-hidden="true">
