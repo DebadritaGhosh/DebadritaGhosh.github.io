@@ -148,8 +148,8 @@
     directoryGrid.innerHTML = filtered.length
       ? filtered
           .map(
-            (r) => `
-          <a class="spotlight-card dir-item" href="${r.url}" target="_blank" rel="noopener noreferrer">
+            (r, idx) => `
+          <a class="spotlight-card dir-item reveal visible" style="animation-delay: ${(idx % 8) * 35}ms" href="${r.url}" target="_blank" rel="noopener noreferrer">
             <span class="dir-name">${r.name}</span>
             <span class="dir-store">${iconForType(r.type)} ${r.type === "play" ? "Play" : "App Store"}</span>
           </a>`
@@ -260,7 +260,11 @@
       const eased = 1 - Math.pow(1 - progress, 3);
       const val = Math.round(eased * target);
       el.textContent = `${prefix}${val}${suffix}`;
-      if (progress < 1) requestAnimationFrame(frame);
+      if (progress < 1) {
+        requestAnimationFrame(frame);
+      } else {
+        el.classList.add("kpi-pop");
+      }
     };
     requestAnimationFrame(frame);
   };
@@ -283,7 +287,51 @@
 
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
-  // 12. Spotlight Mouse Glow & Subtle 3D Tilt
+  // 12. Spotlight Mouse Glow, 3D Tilt, Magnetic Buttons & Cursor Aura
+  const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+  let cursorAura = null;
+  if (isFinePointer) {
+    cursorAura = document.createElement("div");
+    cursorAura.className = "cursor-aura";
+    document.body.appendChild(cursorAura);
+
+    let ax = window.innerWidth / 2;
+    let ay = window.innerHeight / 2;
+    let tx = ax;
+    let ty = ay;
+
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+        const interactive = e.target.closest("a, button, .spotlight-card, input");
+        cursorAura.classList.toggle("active", Boolean(interactive));
+      },
+      { passive: true }
+    );
+
+    const loopAura = () => {
+      ax += (tx - ax) * 0.16;
+      ay += (ty - ay) * 0.16;
+      cursorAura.style.transform = `translate3d(${ax}px, ${ay}px, 0)`;
+      requestAnimationFrame(loopAura);
+    };
+    loopAura();
+
+    document.querySelectorAll(".btn, .nav-cta, .tab-btn").forEach((btn) => {
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = e.clientX - (rect.left + rect.width / 2);
+        const dy = e.clientY - (rect.top + rect.height / 2);
+        btn.style.transform = `translate(${dx * 0.18}px, ${dy * 0.18}px)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
   document.addEventListener("mousemove", (e) => {
     const card = e.target.closest(".spotlight-card");
     if (!card) return;
@@ -293,10 +341,11 @@
     card.style.setProperty("--mx", `${x}px`);
     card.style.setProperty("--my", `${y}px`);
 
-    if (card.classList.contains("tilt-card")) {
-      const rx = ((y / rect.height) - 0.5) * -6;
-      const ry = ((x / rect.width) - 0.5) * 6;
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    if (card.classList.contains("tilt-card") || card.classList.contains("hud-card")) {
+      const strength = card.classList.contains("hud-card") ? 5 : 9;
+      const rx = ((y / rect.height) - 0.5) * -strength;
+      const ry = ((x / rect.width) - 0.5) * strength;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
     }
   });
 
@@ -322,6 +371,7 @@
   const navLinks = document.querySelectorAll(".nav-link");
   const sections = document.querySelectorAll("main section[id]");
 
+  const orbs = document.querySelectorAll(".ambient-orb");
   window.addEventListener(
     "scroll",
     () => {
@@ -332,6 +382,10 @@
       }
       if (navbar) {
         navbar.classList.toggle("scrolled", scrollTop > 30);
+      }
+      if (orbs.length) {
+        orbs[0].style.transform = `translate3d(0, ${scrollTop * 0.06}px, 0)`;
+        if (orbs[1]) orbs[1].style.transform = `translate3d(0, ${-scrollTop * 0.05}px, 0)`;
       }
 
       let currentId = "";
@@ -371,16 +425,17 @@
     let height = (canvas.height = window.innerHeight);
     const mouse = { x: width / 2, y: height / 2 };
 
-    const count = Math.min(60, Math.floor((width * height) / 24000));
+    const count = Math.min(76, Math.floor((width * height) / 19000));
     const nodes = Array.from({ length: count }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: (Math.random() - 0.5) * 0.55,
-      r: Math.random() * 1.8 + 1.1,
+      vx: (Math.random() - 0.5) * 0.72,
+      vy: (Math.random() - 0.5) * 0.72,
+      r: Math.random() * 2 + 1.1,
       phase: Math.random() * Math.PI * 2,
-      accent: idx % 5 === 0
+      accent: idx % 4 === 0
     }));
+    const ripples = [];
 
     window.addEventListener("resize", () => {
       width = canvas.width = window.innerWidth;
@@ -396,21 +451,52 @@
       { passive: true }
     );
 
+    window.addEventListener(
+      "click",
+      (e) => {
+        ripples.push({ x: e.clientX, y: e.clientY, r: 4, alpha: 0.48 });
+      },
+      { passive: true }
+    );
+
     let tick = 0;
     const draw = () => {
-      tick += 0.025;
+      tick += 0.035;
       ctx.clearRect(0, 0, width, height);
+
+      // Click shockwave ripples
+      for (let k = ripples.length - 1; k >= 0; k--) {
+        const rp = ripples[k];
+        rp.r += 4.5;
+        rp.alpha *= 0.94;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(200, 75, 49, ${rp.alpha})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        if (rp.alpha < 0.02) ripples.splice(k, 1);
+      }
+
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
+        // Subtle mouse swirl/repulsion
+        const mdx = a.x - mouse.x;
+        const mdy = a.y - mouse.y;
+        const mdist = Math.hypot(mdx, mdy);
+        if (mdist < 140 && mdist > 1) {
+          a.x += (mdx / mdist) * 0.45;
+          a.y += (mdy / mdist) * 0.45;
+        }
+
         a.x += a.vx;
         a.y += a.vy;
         if (a.x < 0 || a.x > width) a.vx *= -1;
         if (a.y < 0 || a.y > height) a.vy *= -1;
 
-        const pulseR = a.r + Math.sin(tick + a.phase) * 0.45;
+        const pulseR = a.r + Math.sin(tick + a.phase) * 0.65;
         ctx.beginPath();
         ctx.arc(a.x, a.y, Math.max(0.6, pulseR), 0, Math.PI * 2);
-        ctx.fillStyle = a.accent ? "rgba(200, 75, 49, 0.42)" : "rgba(32, 32, 32, 0.2)";
+        ctx.fillStyle = a.accent ? "rgba(200, 75, 49, 0.55)" : "rgba(32, 32, 32, 0.24)";
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
@@ -418,25 +504,25 @@
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < 145) {
+          if (dist < 155) {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(32, 32, 32, ${(1 - dist / 145) * 0.09})`;
+            ctx.strokeStyle =
+              a.accent || b.accent
+                ? `rgba(200, 75, 49, ${(1 - dist / 155) * 0.14})`
+                : `rgba(32, 32, 32, ${(1 - dist / 155) * 0.11})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
 
-        const mdx = a.x - mouse.x;
-        const mdy = a.y - mouse.y;
-        const mdist = Math.hypot(mdx, mdy);
-        if (mdist < 180) {
+        if (mdist < 195) {
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(200, 75, 49, ${(1 - mdist / 180) * 0.26})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(200, 75, 49, ${(1 - mdist / 195) * 0.34})`;
+          ctx.lineWidth = 1.1;
           ctx.stroke();
         }
       }
