@@ -66,6 +66,7 @@
             <div class="career-links">
               <a class="mini-link" href="${c.site}" target="_blank" rel="noopener noreferrer">Website</a>
               <a class="mini-link" href="${c.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              ${c.zaubacorp ? `<a class="mini-link" href="${c.zaubacorp}" target="_blank" rel="noopener noreferrer">ZaubaCorp</a>` : ""}
             </div>
           </div>
           <div class="career-role">${c.role}</div>

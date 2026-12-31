@@ -104,7 +104,8 @@ window.PORTFOLIO_DATA = {
       period: "May 2021 – May 2022",
       role: "Application Engineer – UI",
       site: "https://www.bfctech.io/",
-      linkedin: "https://www.linkedin.com/company/bfc-technologies/",
+      linkedin: "https://www.linkedin.com/company/bfctechnologies/posts/",
+      zaubacorp: "https://www.zaubacorp.com/BFC-TECHNOLOGIES-PRIVATE-LIMITED-U72900KA2018FTC117104",
       summary: "Built modular React.js user interfaces, component state flows, asynchronous REST API data ingestion, and interactive enterprise data dashboards for infrastructure monitoring. Engineered responsive UI modules and telemetry views (1st May 2021 – 11th May 2022).",
       highlights: [
         "Enterprise Monitoring UI (Real-time telemetry & dashboards)",
