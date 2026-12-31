@@ -20,8 +20,8 @@
   if (kpiGrid) {
     kpiGrid.innerHTML = data.kpis
       .map(
-        (k) => `
-        <div class="spotlight-card kpi-card reveal">
+        (k, idx) => `
+        <div class="spotlight-card kpi-card reveal" style="transition-delay: ${idx * 65}ms">
           <div class="kpi-value" data-target="${k.value}" data-prefix="${k.prefix || ""}" data-suffix="${k.suffix || ""}">
             ${k.prefix || ""}0${k.suffix || ""}
           </div>
@@ -55,8 +55,8 @@
   if (timeline) {
     timeline.innerHTML = data.careers
       .map(
-        (c) => `
-        <article class="spotlight-card timeline-item reveal">
+        (c, idx) => `
+        <article class="spotlight-card timeline-item reveal" style="transition-delay: ${idx * 80}ms">
           <span class="timeline-dot" aria-hidden="true"></span>
           <div class="career-top">
             <div>
@@ -121,8 +121,8 @@
   if (flagshipGrid) {
     flagshipGrid.innerHTML = data.flagshipRestaurants
       .map(
-        (r) => `
-        <article class="spotlight-card flagship-card reveal">
+        (r, idx) => `
+        <article class="spotlight-card flagship-card reveal" style="transition-delay: ${(idx % 4) * 60}ms">
           <div>
             <h5>${r.name}</h5>
             <span>${r.cuisine}</span>
@@ -201,8 +201,11 @@
 
       const target = btn.dataset.tab;
       projectGroups.forEach((grp) => {
+        grp.classList.remove("tab-animate");
         if (target === "all" || grp.dataset.group === target) {
           grp.classList.remove("hidden");
+          void grp.offsetWidth;
+          grp.classList.add("tab-animate");
         } else {
           grp.classList.add("hidden");
         }
@@ -367,13 +370,15 @@
     let height = (canvas.height = window.innerHeight);
     const mouse = { x: width / 2, y: height / 2 };
 
-    const count = Math.min(55, Math.floor((width * height) / 26000));
-    const nodes = Array.from({ length: count }, () => ({
+    const count = Math.min(60, Math.floor((width * height) / 24000));
+    const nodes = Array.from({ length: count }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      r: Math.random() * 1.8 + 1
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+      r: Math.random() * 1.8 + 1.1,
+      phase: Math.random() * Math.PI * 2,
+      accent: idx % 5 === 0
     }));
 
     window.addEventListener("resize", () => {
@@ -390,7 +395,9 @@
       { passive: true }
     );
 
+    let tick = 0;
     const draw = () => {
+      tick += 0.025;
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -399,9 +406,10 @@
         if (a.x < 0 || a.x > width) a.vx *= -1;
         if (a.y < 0 || a.y > height) a.vy *= -1;
 
+        const pulseR = a.r + Math.sin(tick + a.phase) * 0.45;
         ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(0, 240, 255, 0.55)";
+        ctx.arc(a.x, a.y, Math.max(0.6, pulseR), 0, Math.PI * 2);
+        ctx.fillStyle = a.accent ? "rgba(200, 75, 49, 0.42)" : "rgba(32, 32, 32, 0.2)";
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
@@ -413,7 +421,7 @@
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 145) * 0.18})`;
+            ctx.strokeStyle = `rgba(32, 32, 32, ${(1 - dist / 145) * 0.09})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -426,7 +434,7 @@
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - mdist / 180) * 0.28})`;
+          ctx.strokeStyle = `rgba(200, 75, 49, ${(1 - mdist / 180) * 0.26})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
