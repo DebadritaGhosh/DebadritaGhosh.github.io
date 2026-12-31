@@ -122,9 +122,10 @@ window.PORTFOLIO_DATA = {
       firm: "Indus Net Technologies",
       product: "CiplaVerse (MiCipla)",
       desc: "Workforce logistics & enterprise mobility platform engineered for India's leading pharmaceutical conglomerate.",
-      tags: ["Enterprise Mobility", "Logistics", "Android"],
+      tags: ["Enterprise Mobility", "Logistics", "Android", "iOS"],
       links: [
-        { label: "Google Play", type: "play", url: "https://play.google.com/store/apps/details?id=com.micipla&pcampaignid=web_share" }
+        { label: "Google Play", type: "play", url: "https://play.google.com/store/apps/details?id=com.micipla&pcampaignid=web_share" },
+        { label: "App Store", type: "apple", url: "https://apps.apple.com/in/app/ciplaverse/id1593354488" }
       ]
     },
     {
