@@ -279,6 +279,27 @@
           kpiVal.dataset.counted = "1";
           animateCounter(kpiVal);
         }
+        const eyebrow = entry.target.querySelector(".section-eyebrow");
+        if (eyebrow && !eyebrow.dataset.scrambled) {
+          eyebrow.dataset.scrambled = "1";
+          const finalTxt = eyebrow.textContent;
+          const glyphs = "01ABCDEF#/$_";
+          let frame = 0;
+          const iv = setInterval(() => {
+            frame++;
+            eyebrow.textContent = finalTxt
+              .split("")
+              .map((ch, idx) => {
+                if (ch === " " || idx < frame * 2) return ch;
+                return glyphs[Math.floor(Math.random() * glyphs.length)];
+              })
+              .join("");
+            if (frame * 2 >= finalTxt.length) {
+              eyebrow.textContent = finalTxt;
+              clearInterval(iv);
+            }
+          }, 22);
+        }
         revealObserver.unobserve(entry.target);
       });
     },
@@ -300,6 +321,7 @@
     let tx = ax;
     let ty = ay;
 
+    const hudCoords = document.getElementById("hud-coords");
     window.addEventListener(
       "mousemove",
       (e) => {
@@ -307,6 +329,11 @@
         ty = e.clientY;
         const interactive = e.target.closest("a, button, .spotlight-card, input");
         cursorAura.classList.toggle("active", Boolean(interactive));
+        if (hudCoords) {
+          const px = String(Math.round(e.clientX)).padStart(3, "0");
+          const py = String(Math.round(e.clientY)).padStart(3, "0");
+          hudCoords.textContent = `X:${px} Y:${py}`;
+        }
       },
       { passive: true }
     );
@@ -436,6 +463,7 @@
       accent: idx % 4 === 0
     }));
     const ripples = [];
+    const signals = [];
 
     window.addEventListener("resize", () => {
       width = canvas.width = window.innerWidth;
@@ -514,6 +542,10 @@
                 : `rgba(32, 32, 32, ${(1 - dist / 155) * 0.11})`;
             ctx.lineWidth = 1;
             ctx.stroke();
+
+            if (signals.length < 18 && Math.random() < 0.0025) {
+              signals.push({ a, b, t: 0, speed: 0.025 + Math.random() * 0.03 });
+            }
           }
         }
 
@@ -526,9 +558,104 @@
           ctx.stroke();
         }
       }
+
+      // Firing neural synapse packets
+      for (let s = signals.length - 1; s >= 0; s--) {
+        const sig = signals[s];
+        sig.t += sig.speed;
+        const sx = sig.a.x + (sig.b.x - sig.a.x) * sig.t;
+        const sy = sig.a.y + (sig.b.y - sig.a.y) * sig.t;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(200, 75, 49, 0.85)";
+        ctx.fill();
+        if (sig.t >= 1) signals.splice(s, 1);
+      }
+
       requestAnimationFrame(draw);
     };
     draw();
+  }
+
+  // 15. Interactive DEBADRITA_AI Neural Concierge
+  const aiFab = document.getElementById("ai-fab");
+  const aiDrawer = document.getElementById("ai-drawer");
+  const aiClose = document.getElementById("ai-close");
+  const aiForm = document.getElementById("ai-form");
+  const aiInput = document.getElementById("ai-input");
+  const aiMessages = document.getElementById("ai-messages");
+  const aiChips = document.getElementById("ai-chips");
+
+  if (aiFab && aiDrawer && aiMessages) {
+    const toggleDrawer = (open) => {
+      const next = typeof open === "boolean" ? open : !aiDrawer.classList.contains("open");
+      aiDrawer.classList.toggle("open", next);
+      aiDrawer.setAttribute("aria-hidden", String(!next));
+      aiFab.setAttribute("aria-expanded", String(next));
+      if (next && aiInput) setTimeout(() => aiInput.focus(), 160);
+    };
+
+    aiFab.addEventListener("click", () => toggleDrawer());
+    if (aiClose) aiClose.addEventListener("click", () => toggleDrawer(false));
+
+    const buildReply = (query) => {
+      const q = query.toLowerCase();
+      if (q.includes("pharma") || q.includes("ai") || q.includes("cipla") || q.includes("lupin") || q.includes("uprana")) {
+        return `At Indus Net Technologies (Forward Deployed Track), Debadrita shipped enterprise apps for Cipla (MiCipla), Lupin Diagnostics (LupiGo, LupiHC), Neuland Labs, Unipath Labs, and the Uprana.org on-site AI platform.`;
+      }
+      if (q.includes("stack") || q.includes("tech") || q.includes("react") || q.includes("node") || q.includes("mongo")) {
+        return `Core stack: React, React Native, TypeScript/JavaScript, Redux, Node.js, Express, MongoDB, PostgreSQL, MySQL, Firebase, and AWS—plus NFC hardware, OCR, Zoom SDK, and context-aware AI grounding.`;
+      }
+      if (q.includes("contact") || q.includes("hire") || q.includes("email") || q.includes("linkedin")) {
+        return `Reach Debadrita directly at debadrita.ghosh2010@gmail.com or connect on LinkedIn (linkedin.com/in/developedbydeb). He is a Full-Stack FDE focused on eliminating operational bottlenecks.`;
+      }
+      if (q.includes("restaurant") || q.includes("hospitality") || q.includes("store")) {
+        return `Debadrita shipped 15+ restaurant brand ecosystems (30+ Google Play & Apple App Store deployments) during his time at SentientGeeks, plus TapApp with 10,000+ Play Store installs.`;
+      }
+      return `Debadrita Ghosh is a Full-Stack FDE with 5+ years of full-time consultancy experience (INT, SentientGeeks, BrewApps, BFC Tech), 40+ production apps shipped, and #15/90 rank in the INT company-wide hackathon.`;
+    };
+
+    const appendQuery = (text) => {
+      const clean = text.trim();
+      if (!clean) return;
+
+      const userEl = document.createElement("div");
+      userEl.className = "ai-msg user";
+      userEl.textContent = clean;
+      aiMessages.appendChild(userEl);
+
+      const botEl = document.createElement("div");
+      botEl.className = "ai-msg bot";
+      botEl.innerHTML = `<span class="ai-msg-tag">DEBADRITA_AI // RESPONSE</span><p></p>`;
+      const pEl = botEl.querySelector("p");
+      aiMessages.appendChild(botEl);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+
+      const reply = buildReply(clean);
+      let idx = 0;
+      const stream = setInterval(() => {
+        idx += 2;
+        pEl.textContent = reply.slice(0, idx);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+        if (idx >= reply.length) clearInterval(stream);
+      }, 14);
+    };
+
+    if (aiForm && aiInput) {
+      aiForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        appendQuery(aiInput.value);
+        aiInput.value = "";
+      });
+    }
+
+    if (aiChips) {
+      aiChips.querySelectorAll(".ai-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          appendQuery(chip.dataset.query || chip.textContent);
+        });
+      });
+    }
   }
 })();
 

@@ -65,6 +65,9 @@
           <div class="typing-shell reveal" aria-live="polite">
             <span class="prompt-chevron">&gt;_</span>
             <span id="typing-text"></span><span class="cursor-blink">|</span>
+            <span class="ai-wave" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </span>
           </div>
 
           <p class="hero-quote reveal">
@@ -95,8 +98,9 @@
               <div class="hud-dots" aria-hidden="true">
                 <span></span><span></span><span></span>
               </div>
-              <span class="hud-title">FULLSTACK_FDE // STACK_&_PRINCIPLES</span>
-              <span class="hud-live">LIVE</span>
+              <span class="hud-title">FULLSTACK_FDE // NEURAL_CORE</span>
+              <span class="hud-coords" id="hud-coords">X:000 Y:000</span>
+              <span class="hud-live">ONLINE</span>
             </div>
 
             <div class="hud-body">
@@ -260,6 +264,42 @@
       <p>Engineered by <a href="https://www.linkedin.com/in/developedbydeb/" target="_blank" rel="noopener noreferrer">Debadrita Ghosh</a> &bull; Full-Stack FDE (React, React Native, Node.js, Express, MongoDB)</p>
     </div>
   </footer>
+
+  <!-- Floating AI Neural Concierge -->
+  <button class="ai-fab" id="ai-fab" aria-label="Open Debadrita AI Assistant" aria-expanded="false">
+    <span class="ai-fab-ring" aria-hidden="true"></span>
+    <span class="ai-fab-dot" aria-hidden="true"></span>
+    <span class="ai-fab-label">ASK AI</span>
+  </button>
+
+  <aside class="ai-drawer" id="ai-drawer" aria-label="Debadrita AI Assistant" aria-hidden="true">
+    <div class="ai-drawer-head">
+      <div class="ai-drawer-title">
+        <span class="ai-status-dot"></span>
+        <span>DEBADRITA_AI // v2.6</span>
+      </div>
+      <button class="ai-close" id="ai-close" aria-label="Close AI Assistant">&times;</button>
+    </div>
+
+    <div class="ai-messages" id="ai-messages" aria-live="polite">
+      <div class="ai-msg bot">
+        <span class="ai-msg-tag">SYS // NEURAL_CONCIERGE</span>
+        <p>Neural link established. Query me about Debadrita's 5+ years of experience, 40+ shipped apps, pharma &amp; AI systems, or tech stack.</p>
+      </div>
+    </div>
+
+    <div class="ai-chips" id="ai-chips">
+      <button type="button" class="ai-chip" data-query="Summarize experience &amp; KPIs">Experience &amp; KPIs</button>
+      <button type="button" class="ai-chip" data-query="What AI &amp; Pharma systems has he built?">Pharma &amp; AI</button>
+      <button type="button" class="ai-chip" data-query="What is his core tech stack?">Tech Stack</button>
+      <button type="button" class="ai-chip" data-query="How to contact or hire?">Contact / Hire</button>
+    </div>
+
+    <form class="ai-form" id="ai-form">
+      <input type="text" id="ai-input" placeholder="Ask about projects, stack, FDE..." autocomplete="off" />
+      <button type="submit" aria-label="Send query">RUN</button>
+    </form>
+  </aside>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
